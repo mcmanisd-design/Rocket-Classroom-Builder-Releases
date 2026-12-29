@@ -1,145 +1,148 @@
-# 🚀 Rocket Classroom Builder
-## Quick Start Guide — Version 1.1.2
+# Rocket Classroom Builder
+## Quick Start Guide — v1.1.2
 
-**Create and synchronize Google Classrooms in three easy steps!**
+Create and synchronize Google Classrooms in three easy steps.
 
-Rocket Classroom Builder is a free tool that helps schools create Google Classrooms, assign teachers, and synchronize students using roster CSV files.
-
-Available for **macOS and Windows**.
-
----
-
-## Before You Begin
+### Before You Begin
 
 You'll need:
 
-- A Google Workspace for Education environment.
-- GAM (Google Apps Manager) installed and authorized for your organization.
-- Appropriate Google Workspace administrator permissions.
-- Four roster CSV files: **Teachers, Students, Sections, and Enrollments**.
+- Google Workspace for Education with appropriate administrator permissions.
+- GAM/GAMADV-XTD3 installed and authorized.
+- Four CSV files: Teachers, Students, Sections, and Enrollments.
 
-**New to GAM?** Follow the [GAMADV-XTD3 setup instructions](https://github.com/taers232c/GAMADV-XTD3/wiki) before using Rocket Classroom Builder.
-
-Each school or district must use its own GAM configuration and Google Workspace credentials.
+Each organization must configure GAM using its own Google Workspace credentials.
 
 ## Step 1 — Choose Your Files
 
-1. Open Rocket Classroom Builder.
-2. Verify that the top of the screen shows **GAM Ready**.
-3. Click **Choose Folder**.
-4. Select the folder containing your four roster CSV files.
+Place your four CSV files together in one folder. Rocket uses them to match teachers, students, and classes.
 
-Your folder should contain:
+### Required CSV Headers
 
-```text
-Teachers.csv
-Students.csv
-Sections.csv
-Enrollments.csv
+The following are the minimum headers needed by Rocket Classroom Builder. Use these exact names.
+
+**1. Teachers.csv**
+
+```csv
+Teacher_id,Teacher_email
 ```
 
-Rocket Classroom Builder uses these files to identify courses, teachers, and students.
+- `Teacher_id` — Unique identifier for the teacher.
+- `Teacher_email` — Teacher's Google Workspace email address.
 
-**Tip:** Keep your CSV filenames consistent and replace the roster files with updated exports before synchronization.
+**2. Students.csv**
+
+```csv
+Student_id,Student_email
+```
+
+- `Student_id` — Unique identifier for the student.
+- `Student_email` — Student's Google Workspace email address.
+
+**3. Sections.csv**
+
+```csv
+Section_id,Teacher_id,Course_name,Period,Term_name
+```
+
+- `Section_id` — Unique identifier for each section. Keep this stable between imports to prevent duplicate Classrooms.
+- `Teacher_id` — Must match a teacher in Teachers.csv.
+- `Course_name` — Name of the course.
+- `Period` — Class period.
+- `Term_name` — Academic term: `AY`, `1`, or `2`.
+
+Additional teacher columns are supported:
+
+```csv
+Teacher_2_id,Teacher_3_id,Teacher_4_id
+```
+
+These allow multiple teachers to be associated with a section.
+
+**4. Enrollments.csv**
+
+```csv
+Section_id,Student_id
+```
+
+- `Section_id` — Must match a section in Sections.csv.
+- `Student_id` — Must match a student in Students.csv.
+
+Each enrollment is a separate row.
+
+### Important CSV Rules
+
+- Save files in CSV format, with the first row containing column headers.
+- Teacher and student IDs must match their corresponding IDs in Sections.csv and Enrollments.csv.
+- Use valid Google Workspace email addresses.
+- Do not change existing Section IDs between imports unless the section genuinely changes.
+- Additional columns from Clever or your SIS are fine. Rocket uses the fields it needs.
+- Keep the four CSV files together in the selected roster folder.
+
+**Tip:** Clever-compatible exports already include these headers. If you're creating CSV files manually, you only need the required fields shown above.
 
 ## Step 2 — Choose Your Terms
 
-Select which academic terms you want to synchronize.
+Select which classes Rocket should synchronize.
 
 | Term | Meaning |
 |---|---|
-| All Year (AY) | Full-year classes |
-| Semester 1 (1) | First-semester classes |
-| Semester 2 (2) | Second-semester classes |
+| AY | All Year |
+| 1 | First Semester |
+| 2 | Second Semester |
 
-You can enable any combination of terms.
+Enable any combination of terms.
 
-### Optional: Set Sync Dates
+### Optional Scheduling Dates
 
-Each term has optional **Start** and **End** date fields.
+Each term has optional Start and End dates. Leave them blank to synchronize an enabled term anytime.
 
-For example:
+For example, you can schedule AY and Semester 1 during the fall, followed by AY and Semester 2 during the spring.
 
-| Term | Start | End |
-|---|---|---|
-| All Year | August 1 | June 15 |
-| Semester 1 | August 1 | January 15 |
-| Semester 2 | January 16 | June 15 |
-
-These are example dates; use your school's actual calendar.
-
-**Leave dates blank to sync an enabled term anytime.**
-
-Disabled terms or terms outside their scheduled date ranges are skipped. Their existing Google Classrooms are not automatically archived or deleted.
+Disabled or out-of-schedule terms are skipped without automatically archiving or deleting existing Classrooms.
 
 ## Step 3 — Start Syncing
 
-Choose how you'd like Rocket Classroom Builder to run.
+**Run Now:** Start synchronization immediately using your selected roster folder and term settings.
 
-### Run Now
+**Automate:** Enable daily automatic synchronization, choose a run time, and save your settings.
 
-Click **Run Now** to begin synchronizing immediately.
+Rocket Classroom Builder must remain open, and the computer must stay awake and connected to the internet for scheduled imports.
 
-Rocket will display:
+### Live Progress Monitor
 
-- A live progress bar and completion percentage.
-- The Classroom currently being processed.
-- Counts of created and updated courses.
-- Any issues encountered.
+During automatic synchronization, Rocket displays:
+
+- Completed Classrooms and overall progress.
+- Current Classroom being processed.
+- Courses created and updated.
+- Issues encountered.
 - Elapsed time and estimated time remaining.
 
-When the import finishes, review the results.
+When finished, review the synchronization summary.
 
-### Automate
+## macOS Folder Permissions
 
-Click **Automate** to configure daily synchronization.
-
-1. Enable **Run automatically each day**.
-2. Choose your preferred run time.
-3. Click **Save My Settings**.
-
-Rocket will use your saved roster folder, selected terms, and date ranges for future automatic imports.
-
-**Important:** Rocket Classroom Builder must remain running for scheduled imports to occur. The computer must also remain awake and connected to the internet.
-
-## Understanding Import Results
-
-After synchronization, Rocket reports the number of courses created or updated, teacher and student enrollments, and any issues.
-
-A few failed courses do not necessarily mean the entire import failed. For example, a teacher account outside your Google Workspace domain may be ineligible to own a Classroom.
-
-Review reported issues and correct roster or account problems when appropriate.
-
-## macOS Users: Folder Permissions
-
-macOS may require permission before Rocket can access your roster folder.
-
-Before relying on automatic imports:
-
-1. Select your roster folder.
-2. Click **Run Now**.
-3. Approve any folder-access prompts from macOS.
-4. Confirm the import can read your CSV files.
-
-If your roster folder changes, you may need to grant access again.
+Before relying on scheduled imports, use Run Now once and approve any macOS folder-access requests. This allows Rocket to access the roster folder during future runs.
 
 ## Troubleshooting
 
 | Problem | What to Check |
 |---|---|
-| GAM not found | Verify GAM is installed and choose its executable location. |
-| Classroom creation fails | Confirm the teacher account exists and has the required Google Classroom permissions. |
-| Classes are missing | Check selected terms, date ranges, and roster data. |
-| Automatic import didn't run | Confirm automation is enabled, Rocket is open, and the computer is awake. |
-| Sync takes a long time | Large rosters and GAM/Google API response times can increase processing time. |
-| Some classes are skipped | Review the import results for validation or account errors. |
+| GAM not found | Select the correct GAM executable. |
+| Missing teachers | Check Teacher IDs and email addresses. |
+| Missing students | Check Student IDs and enrollment relationships. |
+| Classes not syncing | Check selected terms and date ranges. |
+| Duplicate classes | Verify Section IDs remain consistent. |
+| Automatic import not running | Keep Rocket open and the computer awake. |
+| Classroom creation errors | Check Google Workspace account permissions and import results. |
 
 ## Important Safety Information
 
 Rocket Classroom Builder modifies Google Classroom data using your organization's GAM authorization.
 
-Before your first production import, review your roster files, confirm your selected terms, and perform a small test when possible.
+Test your roster files before enabling unattended synchronization. Keep GAM credentials secure and maintain appropriate backups.
 
-Keep your GAM credentials secure. Never share them with other organizations.
+Rocket Classroom Builder is provided free of charge **“AS IS,” without warranties of any kind**, to the maximum extent permitted by applicable law. The developers and distributors disclaim liability for data loss, unintended changes, service interruptions, or other damages arising from use of the software, to the extent permitted by law.
 
-Rocket Classroom Builder is provided free of charge **“AS IS,” without warranties of any kind**, to the maximum extent permitted by law. The developers and distributors disclaim liability for data loss, unintended changes, or other damages arising from its use, to the extent permitted by applicable law.
+---
