@@ -1,101 +1,145 @@
-# Rocket Classroom Builder — Quick Start
+# 🚀 Rocket Classroom Builder
+## Quick Start Guide — Version 1.1.2
 
-**Version 1.0.0**
+**Create and synchronize Google Classrooms in three easy steps!**
 
-## 1. Install and Configure GAM 7
+Rocket Classroom Builder is a free tool that helps schools create Google Classrooms, assign teachers, and synchronize students using roster CSV files.
 
-Rocket Classroom Builder requires a working GAM 7 installation.
+Available for **macOS and Windows**.
 
-GAM 7 must already be installed, authorized, and configured for your Google Workspace environment. Rocket does not install or configure GAM.
+---
 
-## 2. Open Rocket Classroom Builder
+## Before You Begin
 
-Launch Rocket Classroom Builder.
+You'll need:
 
-Rocket will attempt to locate GAM automatically. If GAM is not found:
+- A Google Workspace for Education environment.
+- GAM (Google Apps Manager) installed and authorized for your organization.
+- Appropriate Google Workspace administrator permissions.
+- Four roster CSV files: **Teachers, Students, Sections, and Enrollments**.
 
-- Browse to the GAM executable, or
-- Type/paste the full GAM executable path.
+**New to GAM?** Follow the [GAMADV-XTD3 setup instructions](https://github.com/taers232c/GAMADV-XTD3/wiki) before using Rocket Classroom Builder.
 
-Rocket will test GAM before saving the location.
+Each school or district must use its own GAM configuration and Google Workspace credentials.
 
-## 3. Prepare Four CSV Files
+## Step 1 — Choose Your Files
 
-### Teachers
+1. Open Rocket Classroom Builder.
+2. Verify that the top of the screen shows **GAM Ready**.
+3. Click **Choose Folder**.
+4. Select the folder containing your four roster CSV files.
 
-`Teacher_id, Teacher_email`
+Your folder should contain:
 
-### Students
+```text
+Teachers.csv
+Students.csv
+Sections.csv
+Enrollments.csv
+```
 
-`Student_id, Student_email`
+Rocket Classroom Builder uses these files to identify courses, teachers, and students.
 
-### Sections
+**Tip:** Keep your CSV filenames consistent and replace the roster files with updated exports before synchronization.
 
-`Section_id, Course_name, Teacher_id, Period, Term_name`
+## Step 2 — Choose Your Terms
 
-### Enrollments
+Select which academic terms you want to synchronize.
 
-`Section_id, Student_id`
+| Term | Meaning |
+|---|---|
+| All Year (AY) | Full-year classes |
+| Semester 1 (1) | First-semester classes |
+| Semester 2 (2) | Second-semester classes |
 
-The filenames do not matter. Rocket identifies the files using their headers.
+You can enable any combination of terms.
 
-## 4. Run Your First Import
+### Optional: Set Sync Dates
 
-1. Click **Continue to Upload**.
-2. Select all four CSV files.
-3. Review the detected roster and Classroom preview.
-4. Start the import.
-5. Review Courses Created, Courses Updated, Teachers Added, Students Added, and New Issues.
+Each term has optional **Start** and **End** date fields.
 
-## 5. Rerunning Rosters Is Safe
+For example:
 
-Rocket reuses an existing live Classroom rather than creating another one.
+| Term | Start | End |
+|---|---|---|
+| All Year | August 1 | June 15 |
+| Semester 1 | August 1 | January 15 |
+| Semester 2 | January 16 | June 15 |
 
-Missing teachers and students are added. Existing memberships are not duplicated.
+These are example dates; use your school's actual calendar.
 
-**Rocket 1.0 does not remove memberships.** Teachers and students who should be removed must be removed manually from Google Classroom.
+**Leave dates blank to sync an enabled term anytime.**
 
-## 6. Automatic Import
+Disabled terms or terms outside their scheduled date ranges are skipped. Their existing Google Classrooms are not automatically archived or deleted.
 
-1. Choose your roster folder.
-2. Choose the daily run time.
-3. Click **Run Now** and verify the import.
-4. Enable daily automatic import.
-5. Click **Save Schedule**.
-6. Leave Rocket Classroom Builder running.
+## Step 3 — Start Syncing
 
-Rocket runs the current roster files in that folder when the selected time arrives.
+Choose how you'd like Rocket Classroom Builder to run.
 
-If Rocket is closed, the scheduled import cannot run.
+### Run Now
 
-### macOS Users
+Click **Run Now** to begin synchronizing immediately.
 
-Before relying on the first scheduled import, click **Run Now** once.
+Rocket will display:
 
-When macOS asks for permission to access the selected CSV folder, choose **Allow**.
+- A live progress bar and completion percentage.
+- The Classroom currently being processed.
+- Counts of created and updated courses.
+- Any issues encountered.
+- Elapsed time and estimated time remaining.
 
-Once folder access has been granted, scheduled imports can use that folder automatically.
+When the import finishes, review the results.
 
-## 7. Archived Classrooms
+### Automate
 
-Archived Classrooms do not prevent Rocket from creating the next live Classroom.
+Click **Automate** to configure daily synchronization.
 
-Rocket ignores archived courses when determining whether an active course already exists.
+1. Enable **Run automatically each day**.
+2. Choose your preferred run time.
+3. Click **Save My Settings**.
 
-## Important
+Rocket will use your saved roster folder, selected terms, and date ranges for future automatic imports.
 
-Rocket Classroom Builder is a free support utility provided **as is and without warranty**.
+**Important:** Rocket Classroom Builder must remain running for scheduled imports to occur. The computer must also remain awake and connected to the internet.
 
-Administrators are responsible for reviewing source roster data, testing the software in their environment, and verifying changes made to their Google Classroom environment.
+## Understanding Import Results
 
-Use of the software is at the user's own risk.
+After synchronization, Rocket reports the number of courses created or updated, teacher and student enrollments, and any issues.
 
-The application is free to use, but the source code is proprietary and is not distributed with the release. See `TERMS.md`.
+A few failed courses do not necessarily mean the entire import failed. For example, a teacher account outside your Google Workspace domain may be ineligible to own a Classroom.
 
-## Three Things to Remember
+Review reported issues and correct roster or account problems when appropriate.
 
-**GAM must already work.**
+## macOS Users: Folder Permissions
 
-**Rocket 1.0 adds roster memberships but never removes them automatically.**
+macOS may require permission before Rocket can access your roster folder.
 
-**Rocket must remain open for scheduled imports.**
+Before relying on automatic imports:
+
+1. Select your roster folder.
+2. Click **Run Now**.
+3. Approve any folder-access prompts from macOS.
+4. Confirm the import can read your CSV files.
+
+If your roster folder changes, you may need to grant access again.
+
+## Troubleshooting
+
+| Problem | What to Check |
+|---|---|
+| GAM not found | Verify GAM is installed and choose its executable location. |
+| Classroom creation fails | Confirm the teacher account exists and has the required Google Classroom permissions. |
+| Classes are missing | Check selected terms, date ranges, and roster data. |
+| Automatic import didn't run | Confirm automation is enabled, Rocket is open, and the computer is awake. |
+| Sync takes a long time | Large rosters and GAM/Google API response times can increase processing time. |
+| Some classes are skipped | Review the import results for validation or account errors. |
+
+## Important Safety Information
+
+Rocket Classroom Builder modifies Google Classroom data using your organization's GAM authorization.
+
+Before your first production import, review your roster files, confirm your selected terms, and perform a small test when possible.
+
+Keep your GAM credentials secure. Never share them with other organizations.
+
+Rocket Classroom Builder is provided free of charge **“AS IS,” without warranties of any kind**, to the maximum extent permitted by law. The developers and distributors disclaim liability for data loss, unintended changes, or other damages arising from its use, to the extent permitted by applicable law.
