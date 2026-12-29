@@ -1,212 +1,183 @@
-**Version 1.0.1**
+# 🚀 Rocket Classroom Builder
+**Version 1.1.2 — Smarter Scheduling. Simpler Classroom Management.**
 
-Rocket Classroom Builder is a free desktop utility for creating and safely updating Google Classroom courses from CSV roster data.
+Rocket Classroom Builder is a free desktop application that helps schools create and synchronize Google Classroom courses using CSV roster files and GAM.
 
-Created by **David McManis**
+Designed with simplicity in mind, Rocket Classroom Builder makes it easier to manage hundreds of Google Classrooms without manually creating courses or enrolling students.
 
-Rocket Classroom Builder is intended to make Google Classroom rostering simpler for school IT staff without requiring administrators to manually build GAM commands for every course.
+Available for **macOS and Windows**.
 
-> **Source code is not distributed with this release.** Rocket Classroom Builder is free to use under the terms in [TERMS.md](TERMS.md).
+## ✨ Features
 
-## What Rocket Classroom Builder Does
+### Simple, Modern Interface
+- Clean dark-mode design with large buttons and easy-to-follow steps.
+- Three-step workflow: **Choose Files → Choose Terms → Start Syncing**.
+- Technical details available when needed without cluttering the main screen.
 
-Rocket Classroom Builder can:
+### Automatic Classroom Creation
+- Create Google Classrooms from your existing roster data.
+- Assign teachers and enroll students.
+- Reuse existing Rocket-managed courses to help prevent duplicates.
+- Automatically activate newly created Classrooms.
 
-- Create Google Classroom courses from CSV roster files.
-- Assign teachers to new courses.
-- Enroll students.
-- Reuse existing live courses instead of creating duplicates.
-- Add newly assigned teachers and students when roster files are updated.
-- Ignore archived courses when determining whether a new live course should be created.
-- Create a new live course when the previous matching course has been archived.
-- Run imports manually or automatically once each day at a designated time.
-- Work with CSV exports from any SIS or roster system as long as the required headers are present.
+### Flexible Term Scheduling
+Choose which academic terms to synchronize:
 
-Rocket Classroom Builder uses an existing GAM installation to communicate with Google Workspace and Google Classroom.
+- **AY** — All Year
+- **1** — First Semester
+- **2** — Second Semester
 
-## Requirements
+Each term can be enabled or disabled independently.
 
-### Google Workspace
+Optional start and end dates allow schools to configure their academic-year synchronization schedule in advance.
 
-You must have:
+Disabled terms and terms outside their configured dates are skipped without modifying their existing Classrooms.
 
-- A Google Workspace environment with Google Classroom enabled.
-- Permission to perform the required Classroom operations.
-- Existing Google accounts for teachers and students being rostered.
+### Automatic and Manual Synchronization
+- **Run Now:** Synchronize your roster immediately.
+- **Automate:** Schedule daily synchronization at a selected time.
+- **Manual CSV Import:** Select and review roster files before importing.
 
-### GAM 7
+Automatic synchronization requires Rocket Classroom Builder to remain running.
 
-Rocket Classroom Builder requires an existing, configured GAM installation.
+### Live Synchronization Progress
+Follow automatic imports as they happen:
 
-GAM 7 must already be:
+- Live progress bar and completed Classroom count.
+- Current Classroom being processed.
+- Created, updated, and issue counts.
+- Elapsed time and estimated time remaining.
+- Final synchronization summary.
 
-- Installed.
-- Authorized.
-- Configured for your Google Workspace environment.
-- Able to perform Google Classroom operations.
+Time estimates may vary depending on GAM and Google Workspace response times.
 
-Rocket Classroom Builder does not install, authorize, or configure GAM.
+## 📋 Requirements
 
-At startup, Rocket attempts to locate GAM automatically. If GAM cannot be found, you can browse to the GAM executable or type/paste its full path. Rocket validates the selected GAM installation before saving it.
+- macOS (Apple Silicon) or 64-bit Windows
+- Google Workspace for Education
+- GAM/GAMADV-XTD3 installed and authorized for your organization
+- Google Workspace administrator permissions appropriate for Classroom management
+- Four CSV roster files: Teachers, Students, Sections, and Enrollments
 
-## Required CSV Files
+Each organization must configure GAM with its own Google Workspace credentials.
 
-File names do not have to follow a specific naming convention. Rocket identifies the files using their headers.
+## 🚀 Quick Start
 
-### Teachers CSV
+### 1. Install and Configure GAM
 
-- `Teacher_id`
-- `Teacher_email`
+Install and authorize GAM before opening Rocket Classroom Builder.
 
-### Students CSV
+GAM must be able to access your organization's Google Workspace environment.
 
-- `Student_id`
-- `Student_email`
+For setup instructions, visit the [GAMADV-XTD3 documentation](https://github.com/taers232c/GAMADV-XTD3/wiki).
 
-### Sections CSV
+### 2. Install Rocket Classroom Builder
 
-- `Section_id`
-- `Course_name`
-- `Teacher_id`
-- `Period`
-- `Term_name`
+**macOS:** Open the downloaded `.dmg` and move Rocket Classroom Builder to Applications.
 
-### Enrollments CSV
+**Windows:** Run the downloaded `.exe` installer.
 
-- `Section_id`
-- `Student_id`
+Launch Rocket Classroom Builder. The application will check for GAM and allow you to specify its location if necessary.
 
-## ProgressBook
+### 3. Choose Your Files
 
-ProgressBook users can obtain compatible CSV files through:
+Place the four CSV files in one folder:
 
-**StudentInformation → Local → Report Designer → Vendor Extract**
+Teachers.csv
+Students.csv
+Sections.csv
+Enrollments.csv
 
-Common exports include:
 
-- Clever-Enrollment
-- Clever Sections
-- Clever-Teachers
-- Clever-Students
+Select that folder in Rocket Classroom Builder.
 
-Other SIS and roster systems are supported as long as the required CSV headers match.
+The CSV files must follow the supported roster structure. Files exported from compatible SIS or roster-management systems may be used.
 
-## Safe Sync
+### 4. Choose Your Terms
 
-Rocket Classroom Builder is designed so roster files can be rerun safely.
+Select the terms you want synchronized.
 
-When Rocket finds an existing live Classroom for the rostered course, it reuses that Classroom instead of creating another one.
+For example:
 
-Rocket then:
+**First Semester**
+- All Year: Enabled
+- Semester 1: Enabled
+- Semester 2: Disabled
 
-- Adds teachers who are missing.
-- Adds students who are missing.
-- Leaves existing teachers and students alone.
-- Avoids duplicate memberships.
+**Second Semester**
+- All Year: Enabled
+- Semester 1: Disabled
+- Semester 2: Enabled
 
-### Important Safety Limitation
+You may optionally enter start and end dates for each term.
 
-**Version 1.0 does not automatically remove teachers or students from Google Classroom.**
+Leave dates blank to allow synchronization whenever that term is enabled.
 
-If a teacher or student needs to be removed from an existing Classroom, that change must be made manually.
+### 5. Start Syncing
 
-## Archived Courses
+Choose **Run Now** to start immediately, or **Automate** to configure daily imports.
 
-Archived Google Classroom courses are not treated as active courses by Rocket Classroom Builder. If the previous Classroom for a rostered course has been archived, Rocket can create a new live Classroom for the current roster.
+Rocket Classroom Builder will display synchronization progress and report any issues encountered.
 
-## Manual Import
+## 🔒 Important Safeguards
 
-1. Open Rocket Classroom Builder.
-2. Confirm that GAM shows as ready.
-3. Click **Continue to Upload**.
-4. Select the four required CSV files.
-5. Review the detected roster information.
-6. Review the Classroom preview.
-7. Start the import.
-8. Review the Results screen.
+Rocket Classroom Builder is designed to help protect existing Classroom data.
 
-Rocket reports:
+- Uses section-based tracking aliases to identify Rocket-managed courses.
+- Avoids recreating existing courses when their tracking aliases are available.
+- Skips disabled and out-of-schedule academic terms.
+- Reports failed Classroom operations.
+- Skips invalid roster entries during automatic synchronization while allowing valid entries to continue.
+- Does not automatically archive or delete Classrooms merely because their term is disabled.
 
-- Courses Created
-- Courses Updated
-- Teachers Added
-- Students Added
-- New Issues
+**Important:** Administrators should test roster files and settings before enabling unattended synchronization.
 
-## Automatic Import
+## 🍎 macOS Folder Access
 
-Rocket Classroom Builder can run one automatic roster import each day at the designated time.
+On macOS, folder permissions may prevent scheduled imports from reading roster files until access has been granted.
 
-1. Choose the folder that will contain the four current CSV files.
-2. Select the daily run time.
-3. Use **Run Now** to test the folder and roster.
-4. Enable daily automatic import.
-5. Save the schedule.
-6. Leave Rocket Classroom Builder running.
+Before enabling automatic synchronization, select your roster folder and run one successful import using **Run Now**.
 
-**Rocket Classroom Builder must remain running for an automatic import to occur.**
+Approve any macOS folder-access prompts that appear.
 
-Version 1.0 does not install a background service or system daemon. If Rocket is closed at the scheduled time, that scheduled import does not run.
+## ⚠️ Troubleshooting
 
-### macOS Folder Permission
+**GAM not found:** Verify GAM is installed and select the correct GAM executable.
 
-Before relying on your first scheduled import:
+**GAM authorization errors:** Complete GAM authorization for your own Google Workspace domain.
 
-1. Choose the Automatic Import folder.
-2. Click **Run Now**.
-3. When macOS asks whether Rocket Classroom Builder may access the folder, choose **Allow**.
-4. Confirm that Run Now completes successfully.
-5. Enable and save the automatic schedule.
+**Classroom creation fails:** Confirm the assigned teacher exists and is eligible to own courses in your Google Workspace environment.
 
-Once permission has been granted, scheduled imports can access that folder normally.
+**Automatic import doesn't run:** Confirm automatic imports are enabled, Rocket remains open, and the scheduled time and roster folder are configured.
 
-### Automatic Import Folder Safety
+**Some classes are skipped:** Check term selections, date ranges, and roster validation results.
 
-The Automatic Import folder should contain one current file for each of the four required CSV types.
+**Synchronization is slow:** GAM and Google Workspace processing times can vary depending on the number of courses and enrollments.
 
-Rocket stops the automatic import if:
+## 📦 Release Information
 
-- A required CSV type is missing.
-- More than one recognizable CSV of the same type is present.
-- Roster validation finds an issue that should be reviewed manually.
+**Version:** 1.1.2
 
-## macOS Installation
+**Platforms:** macOS (Apple Silicon) and Windows (64-bit)
 
-Rocket Classroom Builder 1.0 is distributed for Apple Silicon Macs.
+**License/Cost:** Free support utility. See the distribution's license and disclaimer files for applicable terms.
 
-1. Download the `.dmg` from the official GitHub Release.
-2. Open the DMG.
-3. Move Rocket Classroom Builder into **Applications**.
-4. Launch Rocket Classroom Builder from Applications.
+## ⚖️ Disclaimer
 
-The initial v1.0 build may not be Apple notarized or code signed. macOS may display a security warning on first launch. If macOS prevents the application from opening, use the appropriate **Privacy & Security** controls in System Settings to approve it.
+Rocket Classroom Builder is provided free of charge as a support tool for educational institutions and Google Workspace administrators.
 
-## Privacy and Data
+**THE SOFTWARE IS PROVIDED “AS IS,” WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW.**
 
-Rocket Classroom Builder processes roster CSV files locally on the computer running the application.
+The developers and distributors disclaim liability, to the extent permitted by law, for data loss, unintended modifications, service interruptions, operational failures, or other damages arising from use of the software.
 
-Google Classroom operations are performed through the locally configured GAM installation.
+Users are responsible for verifying their roster data, maintaining appropriate backups, securing GAM credentials, and confirming that synchronization settings are appropriate for their organization.
 
-Administrators should follow their organization's policies for storing and protecting student roster information.
+Use of this software is at the user's own risk.
 
-## Disclaimer
+---
 
-Rocket Classroom Builder is provided free of charge as a support and administrative utility.
+**Rocket Classroom Builder**
 
-The software is provided **“as is” and without warranty of any kind**, express or implied. While reasonable efforts have been made to test the software and provide safeguards against unintended changes, no software can be guaranteed to be free from errors or defects.
-
-Users and organizations are responsible for reviewing roster data, maintaining appropriate backups and records, testing the software in their own environment, and verifying the results of operations performed through Rocket Classroom Builder.
-
-To the maximum extent permitted by applicable law, the author shall not be liable for direct, indirect, incidental, special, consequential, or other damages, data loss, account changes, service disruption, or other harm arising from the use of, inability to use, or operation of Rocket Classroom Builder.
-
-Use of Rocket Classroom Builder is at the user's own risk.
-
-Rocket Classroom Builder is an independent utility and is not affiliated with, endorsed by, or sponsored by Google, GAM, ProgressBook, or their respective owners.
-
-See [TERMS.md](TERMS.md) for the complete distribution and use terms.
-
-## Version
-
-**Rocket Classroom Builder 1.0.0**
+*Making Google Classroom management simpler, one school at a time.* 
 
 Created by **David McManis**
