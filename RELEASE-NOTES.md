@@ -1,3 +1,111 @@
+# 🚀 Rocket Classroom Builder v1.1.2
+**Live Sync Progress & Automatic Import Improvements**
+
+Version 1.1.2 focuses on improving the synchronization experience, making it easier to monitor imports, identify problems, and keep Google Classroom rosters up to date.
+
+This update builds on the redesigned interface and flexible term scheduling introduced in v1.1.0.
+
+## ✨ What's New
+
+### 📊 Live Synchronization Progress
+
+You can now follow automatic Classroom imports in real time instead of waiting without knowing how far along the process is.
+
+The new progress monitor includes:
+
+- **Live Progress Bar:** See how much of the import has been completed.
+- **Classroom Counter:** Track completed Classrooms against the total.
+- **Current Classroom:** See which class Rocket is processing.
+- **Live Results:** View courses created, courses updated, and issues encountered.
+- **Elapsed Time:** See how long the import has been running.
+- **Estimated Time Remaining:** Get an approximate completion time based on actual processing speed.
+
+The progress monitor works with both scheduled automatic imports and imports started using **Run Now**.
+
+*Note: Estimated completion times may vary depending on GAM performance and Google Workspace response times.*
+
+## 🔧 Improvements & Fixes
+
+### More Reliable Automatic Imports
+
+Previously, a single roster validation error could stop an entire automatic import before any Classrooms were synchronized.
+
+Rocket Classroom Builder now:
+
+- Skips invalid Classroom entries rather than stopping the entire import.
+- Continues processing valid Classrooms.
+- Reports skipped entries and errors in the import results.
+- Still stops when critical problems prevent safe processing, such as missing or unreadable roster files.
+
+This helps ensure that a problem with one Classroom does not prevent hundreds of valid Classrooms from being updated.
+
+### Improved Dark-Mode Readability
+
+Updated the import workflow to better match Rocket Classroom Builder's modern dark interface.
+
+Improvements include:
+
+- Higher-contrast text throughout the import process.
+- Clearer progress and status messages.
+- Improved readability of Classroom review and results screens.
+- Better visibility of errors and warnings.
+
+### Better Import Feedback
+
+Administrators can more easily identify synchronization problems without searching through technical output.
+
+The application now provides clearer progress information and a final summary of the import results.
+
+## 🔄 Features Retained from v1.1.0
+
+- Simple three-step interface: **Choose Files → Choose Terms → Start Syncing**
+- Automatic Google Classroom creation and roster synchronization
+- Term-based synchronization for All Year, Semester 1, and Semester 2
+- Optional start and end dates for each term
+- Daily scheduled imports
+- Manual CSV imports
+- Section-based duplicate protection
+- Automatic activation of newly created Classrooms
+- Support for macOS and Windows
+
+## 📦 Installation & Upgrading
+
+Download the appropriate installer for your operating system.
+
+**macOS (Apple Silicon):** Open the `.dmg` and move Rocket Classroom Builder into Applications.
+
+**Windows (64-bit):** Run the `.exe` installer.
+
+Existing users can install v1.1.2 over their previous version.
+
+After upgrading, review your roster folder, term selections, and automatic import schedule before starting a synchronization.
+
+## ⚠️ Important Notes
+
+**GAM Required:** GAM must be installed and authorized for your Google Workspace organization.
+
+**Automatic Imports:** Rocket Classroom Builder must remain open for scheduled synchronization to run.
+
+**macOS Permissions:** Run an initial import to approve access to your roster folder before relying on automatic imports.
+
+**Term Filtering:** Disabled or out-of-schedule terms are skipped without automatically archiving or deleting existing Classrooms.
+
+**Testing Recommended:** Verify your roster files and synchronization settings before enabling unattended imports in a production environment.
+
+## ⚖️ Disclaimer
+
+Rocket Classroom Builder is provided free of charge as a support utility for educational institutions and Google Workspace administrators.
+
+The software is provided **“AS IS,” without warranties of any kind**, to the maximum extent permitted by applicable law.
+
+The developers and distributors disclaim liability, to the extent permitted by applicable law, for data loss, unintended changes, service interruptions, or other damages resulting from use of the software.
+
+Administrators are responsible for verifying their roster data, maintaining appropriate backups, and ensuring that GAM and Google Workspace permissions are configured correctly.
+
+---
+
+
+
 # Rocket Classroom Builder v1.1.0
 **Smarter Scheduling. Simpler Experience.**
 
